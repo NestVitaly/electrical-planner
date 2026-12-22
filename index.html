@@ -31,7 +31,8 @@
       <button class="tab" data-tab="notes">Фото и заметки</button>
     </nav>
     <section id="roomPanel" class="panel active">
-      <div class="section-head"><div><h1>Геометрия помещения</h1><p>Добавляйте стены по порядку, начиная с первой.</p></div><button id="addWallBtn" class="primary">＋ Добавить стену</button></div>
+      <div class="section-head"><div><h1>Геометрия помещения</h1><p>Нарисуйте контур пальцем, затем уточните размеры стен.</p></div><div class="geometry-actions"><button id="drawModeBtn" class="primary">✎ Рисовать пальцем</button><button id="addWallBtn" class="secondary">＋ Ввести стену</button></div></div>
+      <div id="drawHelp" class="draw-help" hidden>Коснитесь и проведите пальцем от первой точки к следующей. Повторите для каждой стены. Четвёртую стену завершите возле начальной точки. <button id="cancelDrawBtn" class="quiet">Отменить рисование</button></div>
       <div class="workspace">
         <div class="drawing-card"><div class="drawing-head"><strong>Предварительный план</strong><span id="closureBadge" class="pill">Контур не замкнут</span></div><canvas id="roomCanvas" aria-label="План помещения"></canvas><div class="drawing-foot"><span>Схема условная · размеры в сантиметрах</span><button id="fitBtn" class="quiet">Вписать в область</button></div></div>
         <aside class="side-card"><h2>Параметры</h2><label>Высота помещения, см<input id="roomHeight" type="number" min="1" step="1" value="270"></label><label>Режим углов<select id="angleMode"><option value="optional">Угол необязателен</option><option value="right">По умолчанию 90°</option></select></label><p class="hint">Если угол не задан, новая стена поворачивает на 90°. При необходимости угол можно указать вручную.</p><div class="summary" id="geometrySummary">Пока нет стен</div><button id="closeRoomBtn" class="secondary">Проверить замыкание</button></aside>

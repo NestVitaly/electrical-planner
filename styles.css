@@ -6,3 +6,12 @@
 body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 button,.tab,.symbol-chip,.import-label{touch-action:manipulation}
 @media(max-width:560px){.topbar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.panel{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}.tabs{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
+
+
+/* Finger drawing controls */
+.geometry-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.draw-help{margin:0 0 14px;padding:12px 14px;border:1px solid #b8d8ca;border-radius:12px;background:#eaf5ef;color:#285d49;line-height:1.45}
+.draw-help[hidden]{display:none}
+.draw-help button{display:block;margin-top:8px}
+#roomCanvas.drawing{touch-action:none;cursor:crosshair;outline:2px solid #3c8068;outline-offset:-2px}
+@media(max-width:600px){.section-head{align-items:flex-start;flex-direction:column}.geometry-actions{width:100%}.geometry-actions button{flex:1;min-height:48px}}
