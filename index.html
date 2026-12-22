@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#17212b" />
   <title>Electrical Planner — проект электрики</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=0.5" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
     </nav>
     <section id="roomPanel" class="panel active">
       <div class="section-head"><div><h1>Геометрия помещения</h1><p>Нарисуйте контур пальцем, затем уточните размеры стен.</p></div><div class="geometry-actions"><button id="drawModeBtn" class="primary">✎ Рисовать пальцем</button><button id="addWallBtn" class="secondary">＋ Ввести стену</button></div></div>
-      <div id="drawHelp" class="draw-help" hidden>Коснитесь и проведите пальцем от первой точки к следующей. Повторите для каждой стены. Четвёртую стену завершите возле начальной точки. <button id="cancelDrawBtn" class="quiet">Отменить рисование</button></div>
+      <div id="drawHelp" class="draw-help" hidden>Включите режим рисования и просто коснитесь четырёх углов комнаты по очереди. После четвёртого угла программа сама замкнёт контур. Противоположные стены могут быть разной длины. <button id="cancelDrawBtn" class="quiet">Отменить рисование</button></div>
       <div class="workspace">
         <div class="drawing-card"><div class="drawing-head"><strong>Предварительный план</strong><span id="closureBadge" class="pill">Контур не замкнут</span></div><canvas id="roomCanvas" aria-label="План помещения"></canvas><div class="drawing-foot"><span>Схема условная · размеры в сантиметрах</span><button id="fitBtn" class="quiet">Вписать в область</button></div></div>
         <aside class="side-card"><h2>Параметры</h2><label>Высота помещения, см<input id="roomHeight" type="number" min="1" step="1" value="270"></label><label>Режим углов<select id="angleMode"><option value="optional">Угол необязателен</option><option value="right">По умолчанию 90°</option></select></label><p class="hint">Если угол не задан, новая стена поворачивает на 90°. При необходимости угол можно указать вручную.</p><div class="summary" id="geometrySummary">Пока нет стен</div><button id="closeRoomBtn" class="secondary">Проверить замыкание</button></aside>
@@ -56,6 +56,6 @@
   <footer><span>Electrical Planner · локальная версия</span><div><button id="exportBtn" class="quiet">Экспорт проекта</button><label class="import-label">Импорт проекта<input id="importInput" type="file" accept=".json,application/json"></label><button id="printBtn" class="quiet">Печать / PDF</button></div></footer>
   <dialog id="wallDialog"><form method="dialog" id="wallForm"><h2 id="wallDialogTitle">Добавить стену</h2><label>Длина, см<input id="wallLength" type="number" min="1" step="1" required placeholder="Например, 420"></label><label>Угол поворота, ° <span class="muted">(необязательно)</span><input id="wallAngle" type="number" step="0.1" placeholder="По умолчанию 90°"></label><p class="hint">Угол задаётся относительно направления предыдущей стены. Положительное значение — поворот влево, отрицательное — вправо.</p><div class="dialog-actions"><button value="cancel" class="secondary">Отмена</button><button id="wallSubmit" value="ok" class="primary">Добавить</button></div></form></dialog>
   <dialog id="customDialog"><form method="dialog" id="customForm"><h2>Собственный элемент</h2><label>Название<input id="customName" required maxlength="40" placeholder="Например, вывод для вытяжки"></label><label>Краткое обозначение<input id="customMark" required maxlength="5" placeholder="ВЫТ"></label><div class="dialog-actions"><button value="cancel" class="secondary">Отмена</button><button id="customSubmit" value="ok" class="primary">Сохранить</button></div></form></dialog>
-  <script src="app.js"></script>
+  <script src="app.js?v=0.5"></script>
 </body>
 </html>

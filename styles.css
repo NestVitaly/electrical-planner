@@ -15,3 +15,5 @@ button,.tab,.symbol-chip,.import-label{touch-action:manipulation}
 .draw-help button{display:block;margin-top:8px}
 #roomCanvas.drawing{touch-action:none;cursor:crosshair;outline:2px solid #3c8068;outline-offset:-2px}
 @media(max-width:600px){.section-head{align-items:flex-start;flex-direction:column}.geometry-actions{width:100%}.geometry-actions button{flex:1;min-height:48px}}
+
+#roomCanvas.drawing{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
