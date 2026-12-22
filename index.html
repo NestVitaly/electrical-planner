@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17212b" />
+  <title>Electrical Planner — проект электрики</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">E</span><div><strong>Electrical Planner</strong><small>Проектирование электрики</small></div></div>
+    <div class="top-actions">
+      <button id="undoBtn" class="icon-btn" title="Отменить" disabled>↶</button>
+      <button id="redoBtn" class="icon-btn" title="Повторить" disabled>↷</button>
+      <button id="saveBtn" class="primary">Сохранить</button>
+      <button id="menuBtn" class="icon-btn" aria-label="Меню">⋯</button>
+    </div>
+  </header>
+  <main>
+    <section class="project-strip">
+      <label>Название проекта <input id="projectName" value="Новая комната" maxlength="80" /></label>
+      <span id="saveStatus" class="status">Локальный проект</span>
+    </section>
+    <nav class="tabs" aria-label="Разделы проекта">
+      <button class="tab active" data-tab="room">План комнаты</button>
+      <button class="tab" data-tab="walls">Стены</button>
+      <button class="tab" data-tab="ceiling">Потолок</button>
+      <button class="tab" data-tab="notes">Фото и заметки</button>
+    </nav>
+    <section id="roomPanel" class="panel active">
+      <div class="section-head"><div><h1>Геометрия помещения</h1><p>Добавляйте стены по порядку, начиная с первой.</p></div><button id="addWallBtn" class="primary">＋ Добавить стену</button></div>
+      <div class="workspace">
+        <div class="drawing-card"><div class="drawing-head"><strong>Предварительный план</strong><span id="closureBadge" class="pill">Контур не замкнут</span></div><canvas id="roomCanvas" aria-label="План помещения"></canvas><div class="drawing-foot"><span>Схема условная · размеры в сантиметрах</span><button id="fitBtn" class="quiet">Вписать в область</button></div></div>
+        <aside class="side-card"><h2>Параметры</h2><label>Высота помещения, см<input id="roomHeight" type="number" min="1" step="1" value="270"></label><label>Режим углов<select id="angleMode"><option value="optional">Угол необязателен</option><option value="right">По умолчанию 90°</option></select></label><p class="hint">Если угол не задан, новая стена поворачивает на 90°. При необходимости угол можно указать вручную.</p><div class="summary" id="geometrySummary">Пока нет стен</div><button id="closeRoomBtn" class="secondary">Проверить замыкание</button></aside>
+      </div>
+      <div class="wall-list-card"><div class="list-title"><h2>Стены по порядку</h2><span class="muted">Длина и угол поворота</span></div><div id="wallList" class="wall-list"></div></div>
+    </section>
+    <section id="wallsPanel" class="panel">
+      <div class="section-head"><div><h1>Развёртки стен</h1><p>Выберите стену и размещайте на ней электрические элементы.</p></div></div>
+      <div class="wall-editor"><div class="wall-selector"><label>Выбранная стена<select id="selectedWall"></select></label><label>Элемент библиотеки<select id="symbolType"><option value="socket">Розетка</option><option value="switch">Выключатель</option><option value="double">Двойная розетка</option><option value="junction">Распределительная коробка</option><option value="data">Интернет / RJ45</option><option value="custom">Свой элемент</option></select></label><button id="placeSymbolBtn" class="primary">＋ Добавить элемент</button><button id="addCustomBtn" class="secondary">Настроить свой знак</button></div><div class="elevation-card"><div class="drawing-head"><strong id="elevationTitle">Развёртка стены</strong><span class="muted">Нажмите на схему, чтобы выбрать элемент</span></div><canvas id="wallCanvas"></canvas><div id="symbolList" class="symbol-list"></div></div></div>
+    </section>
+    <section id="ceilingPanel" class="panel">
+      <div class="section-head"><div><h1>Потолок и кабельные трассы</h1><p>Размещение точек и прокладка линий на потолке.</p></div></div>
+      <div class="toolbar"><label>Режим трассировки<select id="routingMode"><option value="continuous">Единая непрерывная трасса</option><option value="separate">Отдельные линии на чертежах</option></select></label><label>Элемент<select id="ceilingSymbol"><option value="light">Светильник</option><option value="junction">Распределительная коробка</option><option value="led">LED / подсветка</option><option value="fan">Вентилятор</option></select></label><button id="addCeilingSymbol" class="primary">＋ Добавить точку</button><button id="routeModeBtn" class="secondary">Режим: точки</button></div>
+      <div class="drawing-card"><div class="drawing-head"><strong>План потолка</strong><span class="muted">Точки можно перетаскивать</span></div><canvas id="ceilingCanvas"></canvas><div class="drawing-foot"><span id="ceilingHint">Добавьте точку или включите режим трассы.</span><button id="clearRouteBtn" class="quiet">Очистить трассу</button></div></div>
+    </section>
+    <section id="notesPanel" class="panel">
+      <div class="section-head"><div><h1>Фотографии и заметки</h1><p>Материалы помещения сохраняются вместе с проектом.</p></div></div>
+      <div class="notes-card"><label>Заметки<textarea id="projectNotes" rows="6" placeholder="Например: высота чистового пола, особенности стен, пожелания…"></textarea></label><label class="upload">Добавить фотографии<input id="photoInput" type="file" accept="image/*" multiple /></label><div id="photoGrid" class="photo-grid"></div></div>
+    </section>
+  </main>
+  <footer><span>Electrical Planner · локальная версия</span><div><button id="exportBtn" class="quiet">Экспорт проекта</button><label class="import-label">Импорт проекта<input id="importInput" type="file" accept=".json,application/json"></label><button id="printBtn" class="quiet">Печать / PDF</button></div></footer>
+  <dialog id="wallDialog"><form method="dialog" id="wallForm"><h2 id="wallDialogTitle">Добавить стену</h2><label>Длина, см<input id="wallLength" type="number" min="1" step="1" required placeholder="Например, 420"></label><label>Угол поворота, ° <span class="muted">(необязательно)</span><input id="wallAngle" type="number" step="0.1" placeholder="По умолчанию 90°"></label><p class="hint">Угол задаётся относительно направления предыдущей стены. Положительное значение — поворот влево, отрицательное — вправо.</p><div class="dialog-actions"><button value="cancel" class="secondary">Отмена</button><button id="wallSubmit" value="ok" class="primary">Добавить</button></div></form></dialog>
+  <dialog id="customDialog"><form method="dialog" id="customForm"><h2>Собственный элемент</h2><label>Название<input id="customName" required maxlength="40" placeholder="Например, вывод для вытяжки"></label><label>Краткое обозначение<input id="customMark" required maxlength="5" placeholder="ВЫТ"></label><div class="dialog-actions"><button value="cancel" class="secondary">Отмена</button><button id="customSubmit" value="ok" class="primary">Сохранить</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
